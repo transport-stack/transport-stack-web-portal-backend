@@ -1,6 +1,8 @@
-# Transport Stack Web Portal Backend
+# Transport Stack Web Portal Backend (archived — legacy Spring Boot)
 
-Backend services for the Transport Stack web portal. This project provides the core API and data management layer for the Transport Stack ecosystem.
+> **⚠ This repository is archived.** The deployed web portal backend is the Python/Django **[dashboard-api](https://github.com/transport-stack/dashboard-api)** (TransOps Dashboard API). This repo retains the legacy Java/Spring Boot reference implementation for historical purposes only.
+
+~~Backend services for the Transport Stack web portal.~~ This project previously provided the core API and data management layer as Spring Boot microservices.
 
 ## Tech Stack
 
