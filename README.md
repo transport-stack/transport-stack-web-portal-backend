@@ -23,6 +23,37 @@ cd transport-stack-web-portal-backend
 
 Follow the project's build instructions to compile and run the application.
 
+### Build and run
+
+```bash
+./gradlew build      # full build
+./gradlew bootRun    # run locally (default http://localhost:8080)
+```
+
+The service is multi-module Gradle (user-facing in `user-management/`).
+
+## API endpoints
+
+Routes are role-guarded; most endpoints require an authenticated session JWT from `/api/user/login`.
+
+| Base path | Endpoint | Method | Purpose |
+|-----------|----------|--------|---------|
+| `/api/user` | `/login` | POST | Authenticate, returns JWT |
+| | `/register` | POST | Register new user (email + mobile) |
+| | `/logout` | POST | Invalidate session |
+| | `/change-password` | POST | Change password |
+| | `/forgot-password` | POST | Initiate password reset |
+| | `/confirm-forgot-password` | POST | Confirm reset with OTP |
+| | `/secured` | GET | Health check (authenticated) |
+| `/api/dataset` | `/list` | GET | Published dataset catalogue |
+| | `/create` | POST | Create dataset access request |
+| | `/upload` | POST | Upload dataset file (S3) |
+| | `/download` | GET | Download dataset |
+| | `/delete` | POST | Delete dataset (admin) |
+| `/api/serviceset` | `/list`, `/create`, `/upload`, `/download`, `/delete` | — | Same lifecycle for service catalogue |
+
+A built-in Swagger page renders live from the source (see frontend `pages/others/SwaggerDocument.js`).
+
 ## Contributing
 
 See the organization-wide [Contributing Guidelines](https://github.com/transport-stack/.github/blob/main/CONTRIBUTING.md).
